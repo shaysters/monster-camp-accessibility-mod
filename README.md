@@ -2,7 +2,7 @@
 
 Monster Camp Accessibility is now part of **[Monster Prom Hub](https://github.com/shaysters/monster-prom-hub)**, one mod that makes all four Monster Prom games playable with a screen reader: Monster Prom, Monster Camp, Monster Roadtrip and Monster Con. Everything this mod read is still read, and the main keys are now the same in every game.
 
-This repository is archived and won't get any more updates.
+This repository won't get any more updates.
 
 ## What to do
 

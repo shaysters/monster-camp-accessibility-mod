@@ -2,7 +2,7 @@
 
 ## Moved to Monster Prom Hub
 
-Monster Camp Accessibility is now part of [Monster Prom Hub](https://github.com/shaysters/monster-prom-hub), one mod for all four Monster Prom games. This mod's installer now installs Monster Prom Hub. This repository is archived.
+Monster Camp Accessibility is now part of [Monster Prom Hub](https://github.com/shaysters/monster-prom-hub), one mod for all four Monster Prom games. This mod's installer now installs Monster Prom Hub. This repository won't get any more updates.
 
 ## 1.0.1 - 2026-10-31
 
