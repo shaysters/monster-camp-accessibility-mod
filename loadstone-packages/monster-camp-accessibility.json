@@ -1,14 +1,16 @@
 {
   "manifestVersion": 1,
   "id": "monster-camp-accessibility",
-  "name": "Monster Camp Accessibility",
-  "description": "Screen reader and text-to-speech accessibility for Monster Prom 2: Monster Camp. Speaks menus, story events, turns, shops, camp locations and campfire seats, and reads the online code when you host.",
+  "name": "Monster Prom Hub",
+  "description": "Monster Camp Accessibility is now part of Monster Prom Hub, one mod for all four Monster Prom games. Installing or updating here installs Monster Prom Hub and removes the old mod.",
   "authors": [
     "Shaysters",
     "Codex",
     "Claude"
   ],
+  "license": "MIT",
   "game": "monster-prom-2-monster-camp",
+  "source": "github:shaysters/monster-prom-hub",
   "distributions": {
     "steam": "supported",
     "gog": "untested",
@@ -16,7 +18,7 @@
   },
   "dependencies": [
     {
-      "id": "melonloader-win-x86"
+      "id": "bepinex-5-win-x86"
     }
   ],
   "channels": {
@@ -26,9 +28,29 @@
   },
   "install": [
     {
+      "step": "delete-files",
+      "paths": [
+        "${gameDir}/BepInEx/plugins/MonsterPromAccessibility.dll",
+        "${gameDir}/BepInEx/plugins/RoadtripAccessibilityMod.dll",
+        "${gameDir}/BepInEx/plugins/MonsterConAccessibilityMod.dll",
+        "${gameDir}/BepInEx/plugins/prism.dll",
+        "${gameDir}/Mods/GameMod.dll",
+        "${gameDir}/Mods/prism.dll"
+      ]
+    },
+    {
+      "step": "delete-files",
+      "when": {
+        "fileExists": "${gameDir}/MelonLoader/net35/MelonLoader.dll"
+      },
+      "paths": [
+        "${gameDir}/version.dll"
+      ]
+    },
+    {
       "step": "ensure-dirs",
       "paths": [
-        "${gameDir}/Mods"
+        "${gameDir}/BepInEx/plugins"
       ]
     },
     {
@@ -36,7 +58,7 @@
       "routes": [
         {
           "from": "**",
-          "to": "${gameDir}/Mods"
+          "to": "${gameDir}/BepInEx/plugins"
         }
       ]
     },
@@ -44,26 +66,40 @@
       "step": "expect",
       "checks": [
         {
-          "fileExists": "${gameDir}/Mods/GameMod.dll",
-          "message": "The download didn't contain the mod (no GameMod.dll)."
+          "fileExists": "${gameDir}/BepInEx/plugins/MonsterPromHub/MonsterPromHub.dll",
+          "message": "The download didn't contain the mod (no MonsterPromHub.dll)."
         },
         {
-          "fileExists": "${gameDir}/Mods/prism.dll",
+          "fileExists": "${gameDir}/BepInEx/plugins/MonsterPromHub/prism.dll",
           "message": "The download didn't contain the speech library (no prism.dll)."
         }
       ]
     }
   ],
   "cleanupLegacy": [
+    "${gameDir}/BepInEx/plugins/MonsterPromAccessibility.dll",
+    "${gameDir}/BepInEx/plugins/RoadtripAccessibilityMod.dll",
+    "${gameDir}/BepInEx/plugins/MonsterConAccessibilityMod.dll",
+    "${gameDir}/BepInEx/plugins/prism.dll",
+    "${gameDir}/BepInEx/plugins/Prism",
+    "${gameDir}/BepInEx/plugins/ManualPages.en.txt",
+    "${gameDir}/BepInEx/plugins/ManualPages.en.json",
+    "${gameDir}/BepInEx/plugins/GalleryDescriptions.txt",
+    "${gameDir}/BepInEx/plugins/Localization",
+    "${gameDir}/BepInEx/plugins/TTSRuntime.log",
+    "${gameDir}/BepInEx/plugins/Tolk.dll",
+    "${gameDir}/BepInEx/plugins/nvdaControllerClient32.dll",
+    "${gameDir}/BepInEx/plugins/nvdaControllerClient64.dll",
+    "${gameDir}/Tolk.dll",
+    "${gameDir}/nvdaControllerClient32.dll",
+    "${gameDir}/nvdaControllerClient64.dll",
+    "${gameDir}/Mods/GameMod.dll",
+    "${gameDir}/Mods/prism.dll",
+    "${gameDir}/Mods/Prism",
+    "${gameDir}/Mods/Localization",
     "${gameDir}/Mods/Tolk.dll",
     "${gameDir}/Mods/nvdaControllerClient32.dll",
-    "${gameDir}/Mods/nvdaControllerClient64.dll"
-  ],
-  "packaging": {
-    "artifacts": [
-      {
-        "file": "../dist/MonsterCampAccessibility.zip"
-      }
-    ]
-  }
+    "${gameDir}/Mods/nvdaControllerClient64.dll",
+    "${gameDir}/MelonLoader"
+  ]
 }
